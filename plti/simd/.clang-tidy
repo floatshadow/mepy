@@ -1,0 +1,7 @@
+---
+# 算法接口常有两个同类型输入；参数次序由契约和测试检查。
+Checks: '-*,clang-analyzer-*,bugprone-*,-bugprone-easily-swappable-parameters,performance-*,portability-*,-portability-simd-intrinsics,modernize-use-nullptr,modernize-use-override,readability-braces-around-statements'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(^|/)(include/simd|labs)/'
+FormatStyle: file
+...

@@ -1,0 +1,35 @@
+# 第 0 章演示另一种 ISA 隔离方式：每个后端一个翻译单元，ISA 选项只加在该文件上。
+# 其余各章使用函数级 __attribute__((target(...)))，两种方式在第 22 章对比。
+add_library(ch00 dispatch.cpp scalar.cpp autovec.cpp)
+target_link_libraries(ch00 PUBLIC simd_options)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  set_source_files_properties(scalar.cpp PROPERTIES
+    COMPILE_OPTIONS "-fno-tree-vectorize;-fno-tree-slp-vectorize")
+else()
+  set_source_files_properties(scalar.cpp PROPERTIES
+    COMPILE_OPTIONS "-fno-vectorize;-fno-slp-vectorize")
+endif()
+if(SIMD_ENABLE_NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+  target_sources(ch00 PRIVATE avx512.cpp)
+  # 本文件中被实例化的头文件 inline 函数也按 AVX-512 编译，见 README 第 0.2 节。
+  set_source_files_properties(avx512.cpp PROPERTIES COMPILE_OPTIONS "-mavx512f;-mavx512bw")
+  target_compile_definitions(ch00 PRIVATE SIMD_HAS_AVX512=1)
+elseif(SIMD_ENABLE_NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+  target_sources(ch00 PRIVATE neon.cpp)
+  target_compile_definitions(ch00 PRIVATE SIMD_HAS_NEON=1)
+endif()
+
+add_executable(simd_demo main.cpp)
+target_link_libraries(simd_demo PRIVATE ch00)
+if(SIMD_BUILD_TESTS)
+  add_executable(ch00_test test.cpp)
+  if(UNIX)
+    target_sources(ch00_test PRIVATE guard_page_test.cpp)
+  endif()
+  target_link_libraries(ch00_test PRIVATE ch00 GTest::gtest_main)
+  gtest_discover_tests(ch00_test DISCOVERY_MODE PRE_TEST)
+endif()
+if(SIMD_BUILD_BENCHMARKS)
+  add_executable(ch00_bench bench.cpp)
+  target_link_libraries(ch00_bench PRIVATE ch00 benchmark::benchmark)
+endif()

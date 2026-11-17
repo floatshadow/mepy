@@ -1,0 +1,32 @@
+# simd_chapter(<name> [DEPENDS <other chapters>...])
+# 把当前目录中除 test.cpp、bench.cpp 以外的 .cpp 编成库 <name>；
+# test.cpp 编成 <name>_test，bench.cpp 编成 <name>_bench。
+# x86.cpp / neon.cpp 用 #if 保护，在另一架构上编译为空。
+function(simd_chapter name)
+  cmake_parse_arguments(ARG "" "" "DEPENDS" ${ARGN})
+  file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+  list(FILTER sources EXCLUDE REGEX "/(test|bench)\\.cpp$")
+  if(NOT sources)
+    message(STATUS "${name}：尚无源文件，跳过")
+    return()
+  endif()
+  add_library(${name} ${sources})
+  target_link_libraries(${name} PUBLIC simd_options ${ARG_DEPENDS})
+  if(SIMD_BUILD_TESTS AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/test.cpp)
+    add_executable(${name}_test test.cpp)
+    target_link_libraries(${name}_test PRIVATE ${name} GTest::gtest_main)
+    gtest_discover_tests(${name}_test DISCOVERY_MODE PRE_TEST)
+  endif()
+  if(SIMD_BUILD_BENCHMARKS AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/bench.cpp)
+    add_executable(${name}_bench bench.cpp)
+    target_link_libraries(${name}_bench PRIVATE ${name} benchmark::benchmark_main)
+  endif()
+endfunction()
+
+file(GLOB chapters LIST_DIRECTORIES true RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+     CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/[0-9][0-9]_*)
+foreach(chapter IN LISTS chapters)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${chapter}/CMakeLists.txt)
+    add_subdirectory(${chapter})
+  endif()
+endforeach()
