@@ -1,0 +1,48 @@
+-Q theories CTS
+-arg -noinit
+-arg -indices-matter
+-arg -w -arg -notation-overridden
+
+theories/Prelude.v
+
+theories/Preliminaries/UnivalentFoundations.v
+theories/Preliminaries/Tactics.v
+
+theories/Part1/Categories.v
+theories/Part1/Morphisms.v
+theories/Part1/Products.v
+theories/Part1/Exponentials.v
+theories/Part1/Equalizers.v
+theories/Part1/Functors.v
+theories/Part1/NatTrans.v
+theories/Part1/Yoneda.v
+theories/Part1/Algebras.v
+theories/Part1/Monads.v
+theories/Part1/Adjunctions.v
+theories/Part1/Resolutions.v
+theories/Part1/Limits.v
+theories/Part1/Indexed.v
+theories/Part1/Internal.v
+
+theories/Part2/Lambda.v
+theories/Part2/Soundness.v
+
+theories/Solutions/Preliminaries/UnivalentFoundations.v
+theories/Solutions/Preliminaries/Tactics.v
+theories/Solutions/Part1/Categories.v
+theories/Solutions/Part1/Morphisms.v
+theories/Solutions/Part1/Products.v
+theories/Solutions/Part1/Exponentials.v
+theories/Solutions/Part1/Equalizers.v
+theories/Solutions/Part1/Functors.v
+theories/Solutions/Part1/NatTrans.v
+theories/Solutions/Part1/Yoneda.v
+theories/Solutions/Part1/Algebras.v
+theories/Solutions/Part1/Monads.v
+theories/Solutions/Part1/Adjunctions.v
+theories/Solutions/Part1/Resolutions.v
+theories/Solutions/Part1/Limits.v
+theories/Solutions/Part1/Indexed.v
+theories/Solutions/Part1/Internal.v
+theories/Solutions/Part2/Lambda.v
+theories/Solutions/Part2/Soundness.v
