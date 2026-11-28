@@ -1,0 +1,6 @@
+(include_subdirs qualified)
+
+(rocq.theory
+ (name LinearLogic)
+ (package logics-playground)
+ (theories Stdlib stdpp))

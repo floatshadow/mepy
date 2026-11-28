@@ -32,22 +32,22 @@ type `A ⊸ A ⊗ A`.
 
 ## Reading order
 
-1. [`theories/Intuitionistic/Formula.v`](theories/Intuitionistic/Formula.v): why linear logic, the connectives,
+1. [`Intuitionistic/Formula.v`](Intuitionistic/Formula.v): why linear logic, the connectives,
    and notations.
-2. [`theories/Intuitionistic/Sequent.v`](theories/Intuitionistic/Sequent.v): the ILL sequent calculus and
+2. [`Intuitionistic/Sequent.v`](Intuitionistic/Sequent.v): the ILL sequent calculus and
    worked examples.
-3. [`theories/Intuitionistic/Phase.v`](theories/Intuitionistic/Phase.v): phase semantics, soundness, and
+3. [`Intuitionistic/Phase.v`](Intuitionistic/Phase.v): phase semantics, soundness, and
    countermodels.
-4. [`theories/Intuitionistic/CutElim.v`](theories/Intuitionistic/CutElim.v): the syntactic model, Okada's lemma,
+4. [`Intuitionistic/CutElim.v`](Intuitionistic/CutElim.v): the syntactic model, Okada's lemma,
    completeness, and cut elimination.
-5. [`theories/Classical/Formula.v`](theories/Classical/Formula.v),
-   [`Sequent.v`](theories/Classical/Sequent.v),
-   [`Phase.v`](theories/Classical/Phase.v),
-   [`CutElim.v`](theories/Classical/CutElim.v):
+5. [`Classical/Formula.v`](Classical/Formula.v),
+   [`Sequent.v`](Classical/Sequent.v),
+   [`Phase.v`](Classical/Phase.v),
+   [`CutElim.v`](Classical/CutElim.v):
    the same four steps for CLL. Read them side by side with the ILL files.
-6. [`theories/Comparison.v`](theories/Comparison.v): ILL versus CLL.
-7. [`theories/Types/LinearTypes.v`](theories/Types/LinearTypes.v): the linear λ-calculus and type safety.
-8. [`theories/Types/CurryHoward.v`](theories/Types/CurryHoward.v): programs as ILL proofs.
+6. [`Comparison.v`](Comparison.v): ILL versus CLL.
+7. [`Types/LinearTypes.v`](Types/LinearTypes.v): the linear λ-calculus and type safety.
+8. [`Types/CurryHoward.v`](Types/CurryHoward.v): programs as ILL proofs.
 
 ## Main theorems
 
@@ -85,17 +85,6 @@ the global context*.
   resource-splitting typing of substitutions.
 - Atoms are written `$0, $1, …` (`#0` clashes with stdpp's vector notation
   `[# …]`), and why-not is written `? A` with a space (`?A` is an evar).
-
-## Building
-
-```sh
-make            # compile all theories
-make html       # coqdoc HTML (comments rendered as prose) into ./html
-make clean
-```
-
-To run a single tool by hand, use the same prefix, for example
-`opam exec --switch=. -- rocq compile -Q theories LinearLogic theories/Comparison.v`.
 
 ## References
 

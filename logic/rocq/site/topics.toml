@@ -1,0 +1,40 @@
+[LinearLogic]
+title = "Linear Logic"
+summary = "Intuitionistic and classical linear logic from sequent rules to phase semantics, cut elimination, and linear types."
+
+[LinearLogic.chapters]
+"Intuitionistic linear logic" = [
+    "Intuitionistic/Formula",
+    "Intuitionistic/Sequent",
+    "Intuitionistic/Phase",
+    "Intuitionistic/CutElim",
+]
+"Classical linear logic" = [
+    "Classical/Formula",
+    "Classical/Sequent",
+    "Classical/Phase",
+    "Classical/CutElim",
+]
+"Comparing the calculi" = ["Comparison"]
+"Linear types" = ["Types/LinearTypes", "Types/CurryHoward"]
+
+[LinearLogic.titles]
+Formula = "Formulas and connectives"
+Sequent = "Sequent calculus"
+Phase = "Phase semantics"
+CutElim = "Cut elimination"
+Comparison = "From ILL to CLL"
+LinearTypes = "Linear types and type safety"
+CurryHoward = "Curry–Howard correspondence"
+
+[ModalLogic]
+title = "Modal Logic"
+summary = "Normal modal logics K, D, and T: Hilbert systems, Kripke frame conditions, and soundness proofs."
+
+[ModalLogic.chapters]
+"Normal modal logics" = ["ModalK", "ModalD", "ModalT"]
+
+[ModalLogic.titles]
+ModalK = "System K · Arbitrary frames"
+ModalD = "System D · Serial frames"
+ModalT = "System T · Reflexive frames"

@@ -1,0 +1,6 @@
+(include_subdirs qualified)
+
+(rocq.theory
+ (name ModalLogic)
+ (package logics-playground)
+ (theories Stdlib))

@@ -1,0 +1,13 @@
+[project]
+name = "logics-playground-site"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "alectryon>=2.0",
+    "beautifulsoup4",
+    "Jinja2",
+    "markdown-it-py",
+]
+
+[tool.uv]
+package = false

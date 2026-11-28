@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}{% if topic %} | Logics Playground{% endif %}</title>
+  {% if chapter %}
+  <link rel="stylesheet" href="{{ url(assets / 'alectryon.css') }}">
+  <link rel="stylesheet" href="{{ url(assets / 'pygments.css') }}">
+  <script defer src="{{ url(assets / 'alectryon.js') }}"></script>
+  {% endif %}
+  <link rel="stylesheet" href="{{ url(assets / 'site.css') }}">
+</head>
+<body>
+  <header class="masthead"><div>
+    <a class="brand" href="{{ url(home) }}"><span aria-hidden="true">⊢</span> Logics Playground</a>
+    <nav aria-label="Topics">{% for item in topics %}
+      <a href="{{ url(item.page) }}"{% if item == topic %} aria-current="{{ 'true' if chapter else 'page' }}"{% endif %}>{{ item.title }}</a>
+    {% endfor %}</nav>
+  </div></header>
+
+  {% if not topic %}
+  <main class="landing">
+    <h1>Logics Playground</h1>
+    <p class="intro">Read formalizations of logic in Rocq and explore the proof state at each step.</p>
+    <div class="catalog">{% for item in topics %}
+      <section>
+        <h2><a href="{{ url(item.page) }}">{{ item.title }}</a></h2>
+        {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+        <ul>{% for label, group in item.groups.items() %}
+          <li><a href="{{ url(group[0].page) }}">{{ label }}</a></li>
+        {% endfor %}</ul>
+      </section>
+    {% endfor %}</div>
+  </main>
+  {% else %}
+  <div class="reader">
+    <aside><nav aria-label="Chapter navigation">
+      <a class="topic-name" href="{{ url(topic.page) }}">{{ topic.title }}</a>
+      <a class="overview" href="{{ url(topic.page) }}"{% if not chapter %} aria-current="page"{% endif %}>Overview</a>
+      {% for label, group in topic.groups.items() %}
+      <section><h2>{{ label }}</h2><ul>{% for item in group %}
+        <li><a href="{{ url(item.page) }}"{% if item == chapter %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+      {% endfor %}</ul></section>
+      {% endfor %}
+    </nav></aside>
+    <main>
+      <header class="page-title">
+        <h1>{{ title }}</h1>
+        {% if chapter %}<a class="source" href="{{ url(source) }}">Rocq source · {{ source.name }}</a>{% endif %}
+      </header>
+      {% if chapter %}
+        {{ content | safe }}
+        <nav class="pager" aria-label="Adjacent chapters">
+          {% if previous %}<a rel="prev" href="{{ url(previous.page) }}"><small>Previous</small>{{ previous.title }}</a>{% endif %}
+          {% if following %}<a rel="next" href="{{ url(following.page) }}"><small>Next</small>{{ following.title }}</a>{% endif %}
+        </nav>
+      {% else %}
+        <article class="guide">{{ content | safe }}</article>
+      {% endif %}
+    </main>
+  </div>
+  {% endif %}
+</body>
+</html>

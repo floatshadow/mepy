@@ -1,0 +1,30 @@
+-Q theories/LinearLogic LinearLogic
+-Q theories/ModalLogic ModalLogic
+
+-arg -w
+-arg -notation-overridden
+-arg -w
+-arg -ambiguous-paths
+-arg -w
+-arg -redundant-canonical-projection
+-arg -w
+-arg -unknown-warning
+-arg -w
+-arg -argument-scope-delimiter
+-arg -w
+-arg -notation-incompatible-prefix
+
+theories/LinearLogic/Intuitionistic/Formula.v
+theories/LinearLogic/Intuitionistic/Sequent.v
+theories/LinearLogic/Intuitionistic/Phase.v
+theories/LinearLogic/Intuitionistic/CutElim.v
+theories/LinearLogic/Classical/Formula.v
+theories/LinearLogic/Classical/Sequent.v
+theories/LinearLogic/Classical/Phase.v
+theories/LinearLogic/Classical/CutElim.v
+theories/LinearLogic/Comparison.v
+theories/LinearLogic/Types/LinearTypes.v
+theories/LinearLogic/Types/CurryHoward.v
+theories/ModalLogic/ModalK.v
+theories/ModalLogic/ModalD.v
+theories/ModalLogic/ModalT.v

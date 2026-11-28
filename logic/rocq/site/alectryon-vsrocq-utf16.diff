@@ -1,0 +1,51 @@
+--- a/alectryon/lsp.py
++++ b/alectryon/lsp.py
+@@ -530,9 +530,8 @@
+                    messages=[Message(contents='Inductive False : Prop :=  .')],
+                    goals=[])]]
+         """
+-        document = self._encode(chunks)
+-
+         with self as api:
++            document = self._encode(chunks)
+             try:
+                 fragments = api.partition(document)
+                 return list(document.recover_chunks(coalesce_text(fragments)))
+--- a/alectryon/vsrocq.py
++++ b/alectryon/vsrocq.py
+@@ -29,7 +29,7 @@
+ from .core import Document, DriverInfo, JSON, Range, TextDocument, Fragment, \
+     Goal, Hypothesis, Message, Positioned, Sentence, must
+ from .lsp import LSPClient, LSPClientInitializeRequest, LSPClientNotification, \
+-    LSPClientRequest, LSPDiagnostic, LSPDriver, LSPFile, LSPServerException, \
++    LSPClientRequest, LSPDiagnostic, LSPDocument, LSPDriver, LSPFile, LSPServerException, \
+     LSPServerNotification, LSPServerNotifications
+ from .coq import CoqIdents
+
+@@ -203,8 +203,8 @@
+     def _compute_ranges(self):
+         """Compute the utf-8 start and end positions of each sentence.
+
+-        Since all other offsets in VSRocq are in codepoints, we use this method
+-        only to count sentences, and we discard the sentence boundaries.
++        We use these byte offsets only to count sentences. Proof views report
++        sentence boundaries as LSP line and column pairs.
+         """
+         req = DocumentStateRequest(self.client, self.uri)
+         document: str = must(req.send().result)["document"]
+@@ -256,9 +256,12 @@
+         return CoqIdents.toppath_of_fpath(p)
+
+     def _encode(self, chunks: Iterable[str]) -> Document:
+-        # VsRocq sends prover/documentState info using utf-8 offsets, but uses
+-        # codepoints in diagnostic line/char pairs.
+-        # https://github.com/rocq-prover/vsrocq/issues/1199
++        # VsRocq switched from code points to UTF-16 columns in 2.5.0.
++        # https://github.com/rocq-prover/vsrocq/pull/1190
++        info = must(self.client).config.driver_info
++        version = re.match(r"(\d+)\.(\d+)", info.version) if info else None
++        if version and tuple(map(int, version.groups())) >= (2, 5):
++            return LSPDocument(chunks, "\n")
+         return TextDocument(chunks, "\n")
+
+     def _find_sentences(self, document: Document) -> Iterable[Positioned[Fragment]]:

@@ -1,0 +1,80 @@
+name: Logics Playground
+
+on:
+  pull_request:
+    paths:
+      - 'logic/rocq/**'
+      - '.github/workflows/logics-pages.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'logic/rocq/**'
+      - '.github/workflows/logics-pages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logics-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: logic/rocq
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 5.5.x
+          opam-pin: false
+          opam-repositories: |
+            rocq-released: https://rocq-prover.org/opam/released
+            default: https://opam.ocaml.org
+      - name: Identify opam switch
+        id: opam-env
+        run: |
+          echo "prefix=$(opam var prefix)" >> "$GITHUB_OUTPUT"
+          echo "ocaml=$(opam exec -- ocamlc -version)" >> "$GITHUB_OUTPUT"
+      - name: Cache opam switch
+        id: opam-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.opam-env.outputs.prefix }}
+          key: opam-${{ runner.os }}-${{ steps.opam-env.outputs.ocaml }}-${{ hashFiles('logic/rocq/dune-project', 'logic/rocq/logics-playground.opam') }}
+          restore-keys: |
+            opam-${{ runner.os }}-${{ steps.opam-env.outputs.ocaml }}-
+      - name: Install opam dependencies
+        if: steps.opam-cache.outputs.cache-hit != 'true'
+        run: opam install --yes --with-doc --deps-only ./logics-playground.opam
+      - run: |
+          make opam
+          git diff --exit-code -- logics-playground.opam
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: logic/rocq/uv.lock
+      - run: uv sync --frozen
+      - name: Apply the Alectryon patch and build the site
+        run: make site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          path: logic/rocq/_site
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@v4
