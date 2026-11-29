@@ -21,13 +21,13 @@
 
     ** Two design choices
 
-    _Operations come from stdpp._ stdpp already has classes for the order
+    _Operations come from stdpp_. stdpp already has classes for the order
     [⊑] ([SqSubsetEq]), meet [⊓], join [⊔], top [⊤] and bottom [⊥], with
     notations. We add one class [HImpl] for [⇨]. The class [Heyting] then
     only states the _laws_ these operations must satisfy. This is the
     "unbundled" style that stdpp uses throughout.
 
-    _The order is a preorder._ Textbooks ask [⊑] to be a partial order,
+    _The order is a preorder_. Textbooks ask [⊑] to be a partial order,
     so that [x ⊑ y] and [y ⊑ x] imply [x = y]. We only ask for a
     preorder, and treat mutual inclusion [x ≃ y] as the equality of the
     algebra. Rocq has no built-in quotient types, so antisymmetry would

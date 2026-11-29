@@ -15,11 +15,11 @@
 
     The proof is Kalmár's (1935) and is fully constructive.
 
-    - _Kalmár's lemma._ Fix a valuation [v]. Write each atom [p] as the
+    - _Kalmár's lemma_. Fix a valuation [v]. Write each atom [p] as the
       literal [$p] or [¬$p], according to [v p]. The conjunction of these
       literals proves [A] if [⟦A⟧v] is true, and [¬A] if it is false.
       This needs no classical reasoning at all.
-    - _Eliminating atoms._ If [A] is true under every valuation, then the
+    - _Eliminating atoms_. If [A] is true under every valuation, then the
       literals prove [A] whichever signs they have. Excluded middle
       [$p ∨ ¬$p] removes the literals one atom at a time.
 

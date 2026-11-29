@@ -50,9 +50,15 @@ def render_proofs(work_dir: Path) -> tuple[dict[Path, Path], Path]:
     if not sources:
         raise ValueError(f"No .v files listed in {ROCQ_PROJECT}")
 
+    # Alectryon's batch output uses basenames, so keep each source directory separate.
+    batches: dict[Path, list[Path]] = {}
+    for source in sources:
+        compiled = source.with_suffix(".vo")
+        if not compiled.is_file():
+            raise ValueError(f"{source}: missing compiled {compiled}; run `make build` first")
+        batches.setdefault(source.parent, []).append(source)
+
     apply_alectryon_patch()
-    work_dir.mkdir(parents=True, exist_ok=True)
-    pages: dict[Path, Path] = {}
     base_cmd = [
         sys.executable,
         "-m",
@@ -63,30 +69,19 @@ def render_proofs(work_dir: Path) -> tuple[dict[Path, Path], Path]:
         "vsrocq",
         "--backend",
         "webpage",
+        *rocq_args,
     ]
 
-    for index, source in enumerate(sources):
-        compiled = source.with_suffix(".vo")
-        if not compiled.is_file():
-            raise ValueError(f"{source}: missing compiled {compiled}; run `make build` first")
-        print(f"Rendering {source}", flush=True)
-        output = work_dir / source.with_suffix(".html")
-        output.parent.mkdir(parents=True, exist_ok=True)
-        copy_assets = "copy" if index == 0 else "none"
-        cmd = [
-            *base_cmd,
-            "--copy-assets",
-            copy_assets,
-            *rocq_args,
-            "-o",
-            str(output.resolve()),
-            str(source),
-        ]
-        subprocess.run(cmd, check=True)
-        if index == 0:
-            for asset in PROOF_ASSETS:
-                (output.parent / asset).replace(work_dir / asset)
-        pages[source] = output
+    assets_dir = work_dir / sources[0].parent
+    for directory, batch in batches.items():
+        output_dir = work_dir / directory
+        copy_assets = "copy" if output_dir == assets_dir else "none"
+        print(f"Rendering proofs in {directory}", flush=True)
+        subprocess.run(
+            [*base_cmd, "--output-directory", output_dir, "--copy-assets", copy_assets, *batch],
+            check=True,
+        )
 
+    pages = {source: work_dir / source.with_suffix(".html") for source in sources}
     print(f"Rendered {len(pages)} proof pages.", flush=True)
-    return pages, work_dir
+    return pages, assets_dir

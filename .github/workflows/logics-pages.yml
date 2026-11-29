@@ -25,7 +25,7 @@ jobs:
       run:
         working-directory: logic/rocq
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: 5.5.x
@@ -40,7 +40,7 @@ jobs:
           echo "ocaml=$(opam exec -- ocamlc -version)" >> "$GITHUB_OUTPUT"
       - name: Cache opam switch
         id: opam-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.opam-env.outputs.prefix }}
           key: opam-${{ runner.os }}-${{ steps.opam-env.outputs.ocaml }}-${{ hashFiles('logic/rocq/dune-project', 'logic/rocq/logics-playground.opam') }}
@@ -59,7 +59,7 @@ jobs:
       - run: uv sync --frozen
       - name: Apply the Alectryon patch and build the site
         run: make site
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name == 'push'
         with:
           path: logic/rocq/_site
@@ -77,4 +77,4 @@ jobs:
     steps:
       - name: Deploy the verified site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

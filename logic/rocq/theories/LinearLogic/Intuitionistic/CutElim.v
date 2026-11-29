@@ -128,7 +128,7 @@ Proof. apply elem_of_syn_cl. Qed.
 
     Okada's lemma has two halves, and each half has one tool.
 
-    _Left rules put a formula into a fact._ To show [Γ ∈ cl X], pick one
+    _Left rules put a formula into a fact_. To show [Γ ∈ cl X], pick one
     member [Γ'] of [X] and check that every test passed by [Γ'] is also
     passed by [Γ]. That check is usually a single left rule. For
     example, [[A ⊗ B]] passes every test that [[A; B]] passes, by
@@ -153,7 +153,7 @@ Lemma fact_left (F : propset syntactic) (Γ Γ' : syntactic) :
   fact F -> Γ' ∈ F -> (∀ Δ C, Γ' ++ Δ ⊢cf C -> Γ ++ Δ ⊢cf C) -> Γ ∈ F.
 Proof. intros HF HΓ' Hrule. by apply HF, (cl_left _ _ Γ'). Qed.
 
-(** _Right rules bound a fact from above._ The closure of a set of proofs
+(** _Right rules bound a fact from above_. The closure of a set of proofs
     of [C] contains only proofs of [C]: use the trivial test ([[]], [C]). *)
 Lemma cl_down (X : propset syntactic) C : X ⊆ down C -> cl X ⊆ down C.
 Proof.

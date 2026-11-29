@@ -33,7 +33,7 @@ The three semantic notions coincide:
    Lindenbaum (form, ⊢) ────────────────────────────▶ any Heyting algebra H
    = the free HA                                          ▲
         │                                                 │ up-closed sets
-        │ A ↦ {Γ | A ∈ Γ}   (truth lemma)                │
+        │ A ↦ {Γ | A ∈ Γ}   (truth lemma)                 │
         ▼                                                 │
    canonical Kripke frame  ◀──── one of the ──────── Kripke frames (W, ⊑)
    worlds = prime theories

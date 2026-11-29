@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "JuliaMono";
+  src: url("https://cdn.jsdelivr.net/gh/cormullion/juliamono@v0.63.2/webfonts/JuliaMono-Regular.woff2")
+       format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --paper: #faf9f4;
@@ -51,6 +59,11 @@ article.alectryon-root { margin: 0; padding: 0; max-width: 100%; }
 .alectryon-root .alectryon-banner { margin: 0 0 1.3rem; font: .82rem/1.45 var(--sans); }
 .alectryon-root .doc { font-family: var(--serif); }
 .alectryon-root pre { max-width: 100%; overflow-x: auto; }
+.guide pre > code.language-text,
+.alectryon-root .doc pre {
+  font-family: "JuliaMono", monospace;
+  font-variant-ligatures: none;
+}
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .pager small { display: block; color: var(--muted); }
 .pager [rel="next"] { margin-left: auto; text-align: right; }
