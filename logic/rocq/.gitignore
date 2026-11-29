@@ -7,7 +7,7 @@
 .nia.cache
 Makefile.rocq
 Makefile.rocq.conf
-.Makefile.coq.d
+.Makefile.rocq.d
 _build/
 _opam/
 _site/

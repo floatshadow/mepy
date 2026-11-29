@@ -38,3 +38,37 @@ summary = "Normal modal logics K, D, and T: Hilbert systems, Kripke frame condit
 ModalK = "System K · Arbitrary frames"
 ModalD = "System D · Serial frames"
 ModalT = "System T · Reflexive frames"
+
+[IntuitionisticPropositionalLogic]
+title = "Intuitionistic Propositional Logic"
+summary = "Intuitionistic propositional logic with one formula on each side of ⊢, Heyting algebras, the Lindenbaum algebra, Kripke models, and canonical-model completeness."
+
+[IntuitionisticPropositionalLogic.chapters]
+"Syntax and proofs" = ["Formula", "Entails"]
+"Algebraic semantics" = ["Heyting", "Semantics", "Lindenbaum"]
+"Kripke semantics" = ["Kripke", "Canonical"]
+
+[IntuitionisticPropositionalLogic.titles]
+Formula = "Formulas and connectives"
+Entails = "Proofs with one formula on each side"
+Heyting = "Heyting algebras"
+Semantics = "Algebraic semantics and soundness"
+Lindenbaum = "The Lindenbaum algebra and completeness"
+Kripke = "Kripke models and countermodels"
+Canonical = "The canonical model and Kripke completeness"
+
+[ClassicalPropositionalLogic]
+title = "Classical Propositional Logic"
+summary = "Classical propositional logic as intuitionistic logic plus double-negation elimination: Boolean algebras, truth tables with Kalmár's completeness proof, a decision procedure, and Glivenko's theorem."
+
+[ClassicalPropositionalLogic.chapters]
+"Syntax and proofs" = ["Entails"]
+"Algebraic semantics" = ["Boolean", "Semantics", "TruthTables"]
+"Relating the logics" = ["Glivenko"]
+
+[ClassicalPropositionalLogic.titles]
+Entails = "Classical proofs: IPL plus double negation"
+Boolean = "Boolean algebras"
+Semantics = "Soundness and completeness for Boolean algebras"
+TruthTables = "Truth tables, Kalmár's lemma, and decidability"
+Glivenko = "Glivenko's theorem"
