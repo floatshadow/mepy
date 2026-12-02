@@ -45,15 +45,19 @@
     The overall picture is:
 
 <<
-                      ⟦·⟧v  (soundness: monotone)
-      Lindenbaum  ──────────────────────────────▶  any Heyting algebra H
-      (form, ⊢)                                          ▲
-     = free HA                                           │ up-closed sets
-          │                                              │
-          │ A ↦ {Γ | A ∈ Γ}   (truth lemma)              │
-          ▼                                              │
-      canonical Kripke frame  ◀──── one of the ──── Kripke frames (W, ⊑)
-      worlds = prime theories
+                       ⟦·⟧v  (soundness: it is monotone)
+      Lindenbaum (form, ⊢) ───────────────────────────▶ any Heyting algebra H
+      = the free HA                                         ▲
+           │                                                │ Up(F), for every
+           │ A ↦ {Γ | A ∈ Γ}                                │ Kripke frame F
+           │ (truth lemma,                                  │
+           │  representation_order)                         │
+           ▼                                                │
+         Up(W) ─────────────── the case F = W ──────────────┘
+           ▲
+           │ up-closed sets
+           │
+      W = canonical_frame   (worlds: prime theories, ordered by ⊆)
 >>
 *)
 
@@ -75,9 +79,11 @@ Inductive form : Type :=
 (** ** Notations
 
     The formula connectives live in [ipl_scope], which is bound to [form].
-    Wherever Rocq expects a [form], the symbols [∧], [∨], [¬], [⊥], [⊤]
-    mean the formula connectives. Elsewhere they keep their usual meaning,
-    either Rocq's own [Prop] connectives or stdpp's lattice constants. So
+    Arguments of type [form] select this scope. The later files also put
+    sequents, validity, interpretation and forcing in [ipl_scope]. Use
+    [(A ⊢ B)%ipl] for one judgement or [Local Open Scope ipl_scope.] for
+    a file. With the scope open, the following expressions use different
+    conjunctions.
 
 <<
       A ∧ B ⊢ A      (* ∧ is the formula FAnd: ⊢ takes formulas  *)
@@ -112,10 +118,8 @@ Infix "⟶" := FImp (at level 90, right associativity) : ipl_scope.
 
 (** ** Some formulas
 
-    This file opens [ipl_scope] locally, so that [Check] reads the
-    connectives as formulas. Later files rely on the binding to [form]
-    instead, which keeps stdpp's [⊤] and [⊥] available for Heyting
-    algebras. *)
+    This file opens [ipl_scope] locally so that the standalone expressions
+    in the following [Check] commands are read as formulas. *)
 Local Open Scope ipl_scope.
 
 Check ($0 ∧ $1 ⟶ $1 ∨ $2).

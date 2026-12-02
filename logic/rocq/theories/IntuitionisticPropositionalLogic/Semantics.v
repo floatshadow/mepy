@@ -19,6 +19,9 @@
 
 From IntuitionisticPropositionalLogic Require Export Entails Heyting.
 
+Local Open Scope ipl_scope.
+Local Open Scope heyting_scope.
+
 (** ** Interpretation
 
     [interp] is written once against the operations of the [Heyting]
@@ -38,7 +41,7 @@ Fixpoint interp {H} `{Top H, Bottom H, Meet H, Join H, HImpl H}
   end.
 
 Notation "⟦ A ⟧ v" := (interp v A)
-  (at level 1, A at level 200, v at level 1, format "⟦ A ⟧ v").
+  (at level 1, A at level 200, v at level 1, format "⟦ A ⟧ v") : ipl_scope.
 
 (** ** Validity
 
@@ -52,7 +55,7 @@ Definition valid_in `{Heyting H} (v : nat -> H) (A B : form) : Prop :=
 Definition valid (A B : form) : Prop :=
   ∀ (H : Type) `(Heyting H) (v : nat -> H), valid_in v A B.
 
-Notation "A ⊨ B" := (valid A B) (at level 92, no associativity).
+Notation "A ⊨ B" := (valid A B) (at level 92, no associativity) : ipl_scope.
 
 (** ** Soundness
 
@@ -103,10 +106,11 @@ Proof. intros D. exact (soundness A B D Prop _ _ _ _ _ _ _ v). Qed.
 Theorem consistency : ⊤ ⊬ ⊥.
 Proof. intros D. exact (soundness_prop (λ _, True) _ _ D I). Qed.
 
-(** [Prop] cannot do more than this. To show [⊬ A ∨ ¬A] we would need a
-    valuation with [¬(⟦A⟧v ∨ ¬⟦A⟧v)] in Rocq, and that is refutable:
-    [Prop] satisfies excluded middle "up to double negation". Refuting
-    classical principles needs Heyting algebras that are visibly not
-    Boolean. [Kripke.v] builds them. *)
+(** [Prop] refutes some sequents: the valuation [λ _, False] shows
+    [⊬ $0]. It cannot refute excluded middle, however. To show
+    [⊬ A ∨ ¬A] we would need a valuation with [¬(⟦A⟧v ∨ ¬⟦A⟧v)] in Rocq,
+    and that is refutable: [Prop] satisfies excluded middle "up to double
+    negation". Refuting classical principles needs Heyting algebras that
+    are visibly not Boolean. [Kripke.v] builds them. *)
 Lemma prop_no_lem_countermodel (P : Prop) : ¬ ¬ (P ∨ ¬ P).
 Proof. tauto. Qed.

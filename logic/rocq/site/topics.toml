@@ -72,3 +72,52 @@ Boolean = "Boolean algebras"
 Semantics = "Soundness and completeness for Boolean algebras"
 TruthTables = "Truth tables, Kalmár's lemma, and decidability"
 Glivenko = "Glivenko's theorem"
+
+[ClassicalFirstOrderLogic]
+title = "Classical First-Order Logic"
+summary = "Classical first-order logic with equality in context, Γ ∣ A ⊢ B, with hand-written de Bruijn substitution: the adjunctions ∃ ⊣ weakening ⊣ ∀, Tarski's cylindric algebras, the cylindric Lindenbaum algebra, Tarski semantics as a homomorphism into set algebras, and Gödel completeness by Henkin's method."
+
+[ClassicalFirstOrderLogic.chapters]
+"Syntax and proofs" = ["Syntax", "Entails"]
+"Algebraic semantics" = ["Cylindric", "Lindenbaum"]
+"Tarski semantics" = ["Structures", "Completeness"]
+
+[ClassicalFirstOrderLogic.titles]
+Syntax = "Terms, formulas and substitution"
+Entails = "Proofs in context and the quantifier adjunctions"
+Cylindric = "Cylindric algebras"
+Lindenbaum = "The cylindric Lindenbaum algebra"
+Structures = "Structures, soundness, and set algebras"
+Completeness = "Gödel completeness by Henkin's method"
+
+[ModalMuCalculus]
+title = "Modal μ-Calculus"
+summary = "Kozen's modal μ-calculus in negation normal form: Knaster–Tarski fixed points over sets of states, unfolding and Park induction, Kozen's axioms as a single-formula calculus with soundness, temporal properties (reachability, invariance, well-foundedness, infinite paths), and invariance under bisimulation."
+
+[ModalMuCalculus.chapters]
+"Fixed points" = ["FixedPoints"]
+"Syntax and semantics" = ["Syntax", "Semantics"]
+"Proofs" = ["Kozen"]
+"What fixed points express" = ["Temporal", "Bisimulation"]
+
+[ModalMuCalculus.titles]
+FixedPoints = "Knaster–Tarski for sets"
+Syntax = "Formulas, negation, and substitution"
+Semantics = "Labelled transition systems and fixed-point semantics"
+Kozen = "Kozen's axioms and soundness"
+Temporal = "Reachability, invariants, and paths"
+Bisimulation = "Invariance under bisimulation"
+
+[FixedPointLogic]
+title = "Fixed-Point Logic"
+summary = "First-order least fixed-point logic FO(LFP) with positive relation variables: Knaster–Tarski semantics with k-ary parameters, transitive closure, well-founded parts and infinite paths, and the standard translation of the modal μ-calculus."
+
+[FixedPointLogic.chapters]
+"Syntax and semantics" = ["Syntax", "Semantics"]
+"Expressiveness" = ["Examples", "MuTranslation"]
+
+[FixedPointLogic.titles]
+Syntax = "First-order formulas with fixed points"
+Semantics = "Structures and fixed-point semantics"
+Examples = "Transitive closure, well-foundedness, infinite paths"
+MuTranslation = "The standard translation of the μ-calculus"

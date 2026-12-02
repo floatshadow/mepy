@@ -14,7 +14,10 @@
     formulas themselves: ordered by [⊢c], they form a Boolean algebra. *)
 
 From IntuitionisticPropositionalLogic Require Export Semantics.
+From IntuitionisticPropositionalLogic Require Import Lindenbaum.
 From ClassicalPropositionalLogic Require Export Entails Boolean.
+
+Local Open Scope ipl_scope.
 
 Definition bvalid (A B : form) : Prop :=
   ∀ (H : Type) `(BooleanAlgebra H) (v : nat -> H), valid_in v A B.
@@ -91,3 +94,35 @@ Qed.
 
 Corollary boolean_sound_complete A B : A ⊢c B ↔ A ⊨b B.
 Proof. split; [apply boolean_soundness | apply boolean_completeness]. Qed.
+
+(** ** The free Boolean algebra
+
+    As in the intuitionistic case, [⟦·⟧v] is the unique homomorphism from
+    the classical Lindenbaum algebra to a Boolean algebra [H] that sends
+    [$p] to [v p]. The source is [form] ordered by [⊢c], through the
+    instances above. [heyting_hom] is the record of
+    [IntuitionisticPropositionalLogic.Lindenbaum]. A Boolean algebra has
+    no extra operation to preserve: [∼x] is [x ⇨ ⊥], so a homomorphism
+    preserves complements because it preserves [⇨] and [⊥]. *)
+Section FreeBoolean.
+Local Open Scope heyting_scope.
+
+Theorem cinterp_hom `{BooleanAlgebra H} (v : nat -> H) : heyting_hom (interp v).
+Proof.
+  split; [| intros; reflexivity ..].
+  intros A B D. exact (boolean_soundness A B D H _ _ _ _ _ _ _ v).
+Qed.
+
+Theorem cinterp_unique `{BooleanAlgebra H} (v : nat -> H) (f : form -> H) :
+  heyting_hom f -> (∀ p, f ($p)%ipl ≃ v p) -> ∀ A, f A ≃ ⟦A⟧v.
+Proof.
+  intros Hf Hv A. induction A as [p | | | A IHA B IHB | A IHA B IHB | A IHA B IHB];
+    cbn [interp].
+  - apply Hv.
+  - apply (hom_bot f Hf).
+  - apply (hom_top f Hf).
+  - etrans; [apply (hom_meet f Hf A B) |]. by rewrite IHA, IHB.
+  - etrans; [apply (hom_join f Hf A B) |]. by rewrite IHA, IHB.
+  - etrans; [apply (hom_impl f Hf A B) |]. by rewrite IHA, IHB.
+Qed.
+End FreeBoolean.

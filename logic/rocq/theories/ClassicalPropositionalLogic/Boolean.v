@@ -27,6 +27,8 @@
 
 From IntuitionisticPropositionalLogic Require Export Heyting.
 
+Local Open Scope heyting_scope.
+
 (** ** The interface
 
     [BooleanAlgebra] extends [Heyting] by one law. The [::] makes every
@@ -38,8 +40,9 @@ Class BooleanAlgebra (H : Type)
   ba_lem (x : H) : ⊤ ⊑ x ⊔ (x ⇨ ⊥);
 }.
 
-(** Pseudo-complement. In a Boolean algebra it is the complement. *)
-Notation "∼ x" := (himpl x ⊥) (at level 35, right associativity, format "∼ x").
+(** Pseudo-complement. In a Boolean algebra it is the complement. Like
+    the other algebraic notations it lives in [heyting_scope]. *)
+Notation "∼ x" := (himpl x ⊥) (at level 35, right associativity, format "∼ x") : heyting_scope.
 
 Section HeytingNegation.
   Context `{Heyting H}.

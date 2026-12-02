@@ -1,0 +1,6 @@
+(include_subdirs qualified)
+
+(rocq.theory
+ (name ClassicalFirstOrderLogic)
+ (package logics-playground)
+ (theories Stdlib stdpp IntuitionisticPropositionalLogic ClassicalPropositionalLogic))

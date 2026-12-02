@@ -10,8 +10,10 @@
 
     Nothing like this holds intuitionistically. No single finite Heyting
     algebra is complete for IPL (Gödel 1932). In this respect classical
-    logic is the degenerate case: a world of Kripke semantics with no
-    future, where every formula is decided.
+    logic is the degenerate case: a Kripke world with no proper future
+    and decidable atomic values, where every formula has its usual
+    two-valued meaning. (With arbitrary [Prop]-valued atoms even such a
+    world forces [$p ∨ ¬$p] only if the value of [p] is decided.)
 
     The proof is Kalmár's (1935) and is fully constructive.
 
@@ -27,6 +29,9 @@
     give a _decision procedure_ for [⊢c] ([tt_check]). *)
 
 From ClassicalPropositionalLogic Require Export Semantics.
+
+Local Open Scope ipl_scope.
+Local Open Scope type_scope.
 
 (** ** Truth-table validity *)
 Definition tt_valid (A B : form) : Prop := ∀ v : nat -> bool, ⟦A⟧v ⊑ ⟦B⟧v.
@@ -117,7 +122,10 @@ Qed.
 (** If the literals of [ps] prove [C] under every valuation, then [C] is
     a classical theorem. Each step splits on [$p ∨ ¬$p] for the first atom
     [p]. The list has no duplicates, so both branches see the same
-    remaining literals. *)
+    remaining literals. ([NoDup] only serves this proof. The conclusion
+    holds for any list: the literals chosen by [v] are true under [v], so
+    soundness makes [C] true under every [v], and [tt_complete_thm] below
+    applies.) *)
 Lemma elim_atoms C ps : NoDup ps -> (∀ v, ⋀(lit v <$> ps) ⊢c C) -> ⊢c C.
 Proof.
   induction 1 as [| p ps Hp Hnd IH]; intros H; [exact (H (λ _, false)) |].
@@ -153,8 +161,10 @@ Proof. split; [apply tt_soundness | apply tt_completeness]. Qed.
 (** ** Deciding classical provability
 
     [⟦A⟧v] depends only on the atoms of [A]. So [A ⊢c B] can be checked on
-    the [2ⁿ] valuations of the [n] atoms of [A] and [B], which [vals]
-    enumerates. *)
+    the [2ⁿ] valuations of the [n] distinct atoms of [A] and [B], which
+    [vals] enumerates. [atoms] lists occurrences, so duplicates are removed
+    first: [vals] doubles its output for every entry of its input, and
+    [vals [0; 0]] already lists each assignment to atom [0] twice. *)
 Lemma interp_ext (v w : nat -> bool) A :
   (∀ p, p ∈ atoms A -> v p = w p) -> ⟦A⟧v = ⟦A⟧w.
 Proof.
@@ -181,17 +191,21 @@ Proof.
       apply Hagree. set_solver.
 Qed.
 
+Example vals_repeated : (λ v, v 0) <$> vals [0; 0] = [true; false; true; false].
+Proof. reflexivity. Qed.
+
 Definition tt_check (A B : form) : bool :=
-  forallb (λ v, implb (⟦A⟧v) (⟦B⟧v)) (vals (atoms A ++ atoms B)).
+  forallb (λ v, implb (⟦A⟧v) (⟦B⟧v)) (vals (remove_dups (atoms A ++ atoms B))).
 
 Theorem tt_check_correct A B : tt_check A B = true ↔ A ⊢c B.
 Proof.
   rewrite tt_sound_complete. unfold tt_check. rewrite forallb_forall. split.
   - intros Hc v.
-    destruct (vals_complete (atoms A ++ atoms B) v) as (w & Hw & Hagree).
+    destruct (vals_complete (remove_dups (atoms A ++ atoms B)) v)
+      as (w & Hw & Hagree).
     specialize (Hc w (proj1 (list_elem_of_In _ _) Hw)).
     rewrite (interp_ext v w A), (interp_ext v w B)
-      by (intros; symmetry; apply Hagree; set_solver).
+      by (intros; symmetry; apply Hagree, elem_of_remove_dups; set_solver).
     revert Hc. destruct (⟦A⟧w), (⟦B⟧w); cbv; naive_solver.
   - intros Hv w _. specialize (Hv w). revert Hv.
     destruct (⟦A⟧w), (⟦B⟧w); cbv; naive_solver.
@@ -216,3 +230,8 @@ Proof. apply (bool_decide_eq_true_1 _). vm_compute. reflexivity. Qed.
 
 Example atom_not_theorem : ⊬c $0.
 Proof. apply (bool_decide_eq_false_1 _). vm_compute. reflexivity. Qed.
+
+(** A formula without atoms is checked on the single valuation
+    [λ _, false]. *)
+Example no_atom_rows : tt_check FTop FBot = false ∧ tt_check FBot FTop = true.
+Proof. split; vm_compute; reflexivity. Qed.

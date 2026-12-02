@@ -6,6 +6,9 @@ Rocq formalizations of logics with interactive proof pages rendered by Alectryon
 - [Modal Logic](theories/ModalLogic/README.md) (`theories/ModalLogic/`)
 - [Intuitionistic Propositional Logic](theories/IntuitionisticPropositionalLogic/README.md) (`theories/IntuitionisticPropositionalLogic/`)
 - [Classical Propositional Logic](theories/ClassicalPropositionalLogic/README.md) (`theories/ClassicalPropositionalLogic/`)
+- [Classical First-Order Logic](theories/ClassicalFirstOrderLogic/README.md) (`theories/ClassicalFirstOrderLogic/`)
+- [Modal μ-Calculus](theories/ModalMuCalculus/README.md) (`theories/ModalMuCalculus/`)
+- [Fixed-Point Logic](theories/FixedPointLogic/README.md) (`theories/FixedPointLogic/`)
 
 ## Build
 

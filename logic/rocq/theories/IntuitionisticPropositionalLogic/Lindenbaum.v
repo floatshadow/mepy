@@ -29,6 +29,9 @@
 
 From IntuitionisticPropositionalLogic Require Export Semantics.
 
+Local Open Scope ipl_scope.
+Local Open Scope heyting_scope.
+
 (** ** The instance
 
     The instances are [#[local]]: outside this file, [⊑] on formulas

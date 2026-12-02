@@ -222,8 +222,20 @@ Qed.
 (** ** Which axiom to add?
 
     Excluded middle, double-negation elimination and Peirce's law are
-    interchangeable as the classical axiom. Each instance of one gives an
-    instance of the next, already _intuitionistically_. *)
+    interchangeable as the classical axiom: adding any one of the three
+    _schemes_ to IPL gives the others, already _intuitionistically_. The
+    instances do not always match, however:
+
+<<
+      excluded_middle A      ⊢  double_negation A      (lem_gives_dne)
+      peirce A ⊥             ⊢  double_negation A      (peirce_gives_dne)
+      double_negation A      ⊢  peirce A B             (dne_gives_peirce)
+      double_negation (A∨¬A) ⊢  excluded_middle A      (dne_gives_lem)
+>>
+
+    The last line changes the formula, and must:
+    [double_negation A ⊬ excluded_middle A] in general
+    ([dne_not_gives_lem]). *)
 
 (** Excluded middle for [A] gives DNE for [A]. *)
 Lemma lem_gives_dne A : excluded_middle A ⊢ double_negation A.
@@ -248,6 +260,35 @@ Proof.
   unfold double_negation, excluded_middle.
   apply (mp _ (¬¬(A ∨ ¬A))); [reflexivity |].
   etrans; [apply topI | apply not_not_excluded_middle].
+Qed.
+
+(** DNE for [A] gives Peirce's law for [A]: from [(A ⟶ B) ⟶ A], the
+    assumption [¬A] yields [A ⟶ B], hence [A], a contradiction. So [¬¬A],
+    and DNE concludes [A]. *)
+Lemma dne_gives_peirce A B : double_negation A ⊢ peirce A B.
+Proof.
+  unfold double_negation, peirce. apply impI.
+  apply (mp _ (¬¬A)); [hyp |].
+  apply impI. apply (mp _ A); [hyp |].
+  apply (mp _ (A ⟶ B)); [hyp |].
+  apply impI, botE'. apply (mp _ A); hyp.
+Qed.
+
+(** The same-formula converse of [dne_gives_lem] fails. In the fork model
+    of [Kripke.v], [$0] holds only at [l]. At [root], [¬¬$0] fails (look at
+    [r]), so DNE for [$0] holds there; so does it at [l] and [r]. But
+    [$0 ∨ ¬$0] fails at [root]. *)
+Lemma dne_not_gives_lem : double_negation $0 ⊬ excluded_middle $0.
+Proof.
+  intros D.
+  assert (Hdne : Kripke.forces Kripke.fork_model Kripke.root (double_negation $0)).
+  { cbn. intros [] _ Hnn; [exfalso | reflexivity | exfalso];
+      apply (Hnn Kripke.r); [by left | | by right |];
+      intros w Hw; apply Kripke.fork_leaf_r in Hw; by subst. }
+  destruct (Kripke.kripke_soundness _ _ D Kripke.fork_model Kripke.root Hdne)
+    as [H | H].
+  - discriminate H.
+  - exact (H Kripke.l (or_introl eq_refl) eq_refl).
 Qed.
 
 (** ** CPL is strictly stronger than IPL

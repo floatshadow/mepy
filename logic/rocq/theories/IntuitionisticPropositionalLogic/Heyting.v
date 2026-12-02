@@ -39,10 +39,20 @@ From stdpp Require Export prelude.
 (** ** The interface
 
     [x ⇨ y] binds more loosely than [⊓] and [⊔], so
-    [x ⊓ y ⇨ z] means [(x ⊓ y) ⇨ z]. *)
+    [x ⊓ y ⇨ z] means [(x ⊓ y) ⇨ z]. Use [Local Open Scope heyting_scope.]
+    or [(x ⇨ y)%heyting] for the algebraic notations [⇨] and [≃]. *)
 Class HImpl (H : Type) := himpl : H -> H -> H.
 #[global] Hint Mode HImpl ! : typeclass_instances.
-Infix "⇨" := himpl (at level 55, right associativity).
+
+Declare Scope heyting_scope.
+Delimit Scope heyting_scope with heyting.
+Local Open Scope heyting_scope.
+
+(** Inside [%heyting], [⊤] and [⊥] denote the stdpp lattice constants
+    even when [ipl_scope] is open. *)
+Notation "⊤" := top : heyting_scope.
+Notation "⊥" := bottom : heyting_scope.
+Infix "⇨" := himpl (at level 55, right associativity) : heyting_scope.
 
 (** Each operation is specified by a universal property, mirroring the
     rules of [Entails.v] one for one:
@@ -57,8 +67,8 @@ Infix "⇨" := himpl (at level 55, right associativity).
 >>
 
     [impl_spec] says that [− ⊓ x] has a right adjoint [x ⇨ −]: a _Galois
-    connection_. Lattices with this property are exactly the Heyting
-    algebras.
+    connection_. Bounded lattices with this property are exactly the
+    Heyting algebras.
 
     ** Heyting algebras are cartesian closed
 
@@ -109,7 +119,7 @@ Definition boolean (H : Type) `{SqSubsetEq H, Top H, Bottom H, Join H, HImpl H}
 
 (** ** Equality up to the preorder *)
 Definition heq {H} `{SqSubsetEq H} (x y : H) : Prop := x ⊑ y ∧ y ⊑ x.
-Infix "≃" := heq (at level 70, no associativity).
+Infix "≃" := heq (at level 70, no associativity) : heyting_scope.
 
 Section Laws.
   Context `{Heyting H}.

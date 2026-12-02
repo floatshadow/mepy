@@ -17,7 +17,7 @@ bottom, and the comments explain the ideas behind each definition.
 | Lindenbaum algebra | `(form, ⊢)` is a Heyting algebra; completeness; it is the **free** Heyting algebra |
 | Kripke semantics | forcing `w ⊩[M] A`; up-sets form a Heyting algebra and forcing is membership in `⟦A⟧` |
 | Countermodels | excluded middle, double negation, Peirce, converse contraposition, Dummett, weak excluded middle, one De Morgan law |
-| Kripke completeness | prime theories, Lindenbaum's lemma, the canonical model, the truth lemma |
+| Kripke completeness | prime theories, Lindenbaum's lemma, the canonical model, the truth lemma, order reflection by the canonical model |
 
 The three semantic notions coincide:
 
@@ -29,14 +29,19 @@ The three semantic notions coincide:
 ## How the pieces fit
 
 ```text
-                       ⟦·⟧v  (soundness: it is monotone)
-   Lindenbaum (form, ⊢) ────────────────────────────▶ any Heyting algebra H
-   = the free HA                                          ▲
-        │                                                 │ up-closed sets
-        │ A ↦ {Γ | A ∈ Γ}   (truth lemma)                 │
-        ▼                                                 │
-   canonical Kripke frame  ◀──── one of the ──────── Kripke frames (W, ⊑)
-   worlds = prime theories
+                    ⟦·⟧v  (soundness: it is monotone)
+   Lindenbaum (form, ⊢) ───────────────────────────▶ any Heyting algebra H
+   = the free HA                                         ▲
+        │                                                │ Up(F), for every
+        │ A ↦ {Γ | A ∈ Γ}                                │ Kripke frame F
+        │ (truth lemma,                                  │
+        │  representation_order)                         │
+        ▼                                                │
+      Up(W) ─────────────── the case F = W ──────────────┘
+        ▲
+        │ up-closed sets
+        │
+   W = canonical_frame   (worlds: prime theories, ordered by ⊆)
 ```
 
 - A **Heyting algebra** is an interface. Soundness is proved once for all
@@ -47,9 +52,10 @@ The three semantic notions coincide:
 - A **Kripke frame** gives an instance whose elements are the up-closed
   sets of worlds. Forcing is membership, so Kripke soundness is a
   corollary of algebraic soundness.
-- The **canonical model** goes back from syntax to a Kripke frame. It
-  shows that Kripke models alone are enough to refute every unprovable
-  sequent.
+- The **canonical model** goes back from syntax to a Kripke frame.
+  `A ↦ ⟦A⟧` sends each formula to an up-set of prime theories, and it
+  preserves and reflects `⊢` (`representation_order`). So the single
+  canonical model refutes every unprovable sequent.
 
 The [classical propositional logic](../ClassicalPropositionalLogic/README.md)
 tutorial continues from here. It adds double-negation elimination to the
@@ -82,14 +88,18 @@ same calculus and Boolean algebras to the same semantics.
 | `Semantics.v` | `soundness`, `soundness_prop`, `consistency` |
 | `Lindenbaum.v` | `completeness`, `soundness_completeness`, `interp_hom`, `interp_unique` |
 | `Kripke.v` | `forces_interp`, `forces_mono`, `kripke_soundness`, `not_excluded_middle`, `not_double_negation`, `not_peirce`, `not_contrapose_converse`, `two_not_boolean`, `not_dummett`, `not_weak_excluded_middle`, `not_de_morgan_and` |
-| `Canonical.v` | `prime_extension`, `truth_lemma`, `representation`, `kripke_completeness`, `heyting_iff_kripke` |
+| `Canonical.v` | `extend_least`, `prime_extension`, `truth_lemma`, `representation`, `canonical_separation`, `kripke_completeness`, `representation_order`, `heyting_iff_kripke`, `prime_extension_wlem` |
 
 Every result outside `Canonical.v` is axiom-free: `Print Assumptions`
 reports *Closed under the global context*. `Canonical.v` uses excluded
 middle (`Classical_Prop.classic`) in the metatheory, to build prime
-theories. This is the textbook shortcut. A constructive proof exists for
-propositional IPL, through decidability and finite countermodels, but it
-needs a cut-free calculus and is much longer.
+theories. This is the textbook shortcut for completeness. A constructive
+proof of Kripke completeness exists for propositional IPL, because each
+unprovable sequent has a finite countermodel, but it needs a cut-free
+calculus and is much longer. Lindenbaum's lemma for _arbitrary_ closed
+theories `form -> Prop` is a different matter: `prime_extension_wlem`
+shows, without axioms, that it implies the weak excluded middle
+`¬P ∨ ¬¬P` for every `P : Prop`.
 
 ## Design choices
 

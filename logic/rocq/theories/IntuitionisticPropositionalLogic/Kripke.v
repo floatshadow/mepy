@@ -24,6 +24,9 @@
 
 From IntuitionisticPropositionalLogic Require Export Semantics.
 
+Local Open Scope ipl_scope.
+Local Open Scope type_scope.
+
 (** ** Frames and models
 
     A _frame_ is a type of worlds with a preorder. We reuse stdpp's [⊑]
@@ -62,16 +65,16 @@ Fixpoint forces (M : model) (w : M) (A : form) : Prop :=
   end.
 
 Notation "w ⊩[ M ] A" := (forces M w A)
-  (at level 92, M at level 200, no associativity, format "w  ⊩[ M ]  A").
+  (at level 92, M at level 200, no associativity, format "w  ⊩[ M ]  A") : ipl_scope.
 Notation "w ⊮[ M ] A" := (not (forces M w A))
-  (at level 92, M at level 200, no associativity, format "w  ⊮[ M ]  A").
+  (at level 92, M at level 200, no associativity, format "w  ⊮[ M ]  A") : ipl_scope.
 
 (** A sequent is _Kripke-valid_ when every world that forces the
     hypothesis forces the conclusion, in every model. *)
 Definition kvalid (A B : form) : Prop :=
   ∀ (M : model) (w : M), w ⊩[M] A -> w ⊩[M] B.
 
-Notation "A ⊨ₖ B" := (kvalid A B) (at level 92, no associativity).
+Notation "A ⊨ₖ B" := (kvalid A B) (at level 92, no associativity) : ipl_scope.
 
 (** ** Up-sets form a Heyting algebra
 
@@ -89,10 +92,11 @@ Arguments up_closed {F} _ _ _ _ _.
   λ w X, up_mem X w.
 
 (** The operations. [⊓] and [⊔] are intersection and union, which
-    preserve up-closure. The interesting one is [⇨]: [X ∪ Y] would
-    not be up-closed in general, so [X ⇨ Y] collects the worlds _all of
-    whose futures_ in [X] lie in [Y]. This is the Kripke clause for
-    [⟶]. *)
+    preserve up-closure. The interesting one is [⇨]. The pointwise
+    implication [{w | w ∈ X → w ∈ Y}] is not up-closed in general: on
+    [w0 ⊑ w1] take [X = {w1}] and [Y = ∅]; the implication holds at [w0]
+    and fails at [w1]. So [X ⇨ Y] collects the worlds _all of whose
+    futures_ in [X] lie in [Y]. This is the Kripke clause for [⟶]. *)
 Definition up_top (F : frame) : upset F :=
   {| up_mem _ := True; up_closed _ _ _ H := H |}.
 
@@ -266,10 +270,17 @@ Qed.
 
 (** *** The algebra behind the two-world model
 
-    The up-sets of [two_frame] are [∅ ⊂ {w1} ⊂ {w0, w1}], a three-element
-    chain [0 < ½ < 1]. With [$0] at [½], [¬$0] is [0] and [$0 ∨ ¬$0] is
-    [½ ≠ 1]. This three-element chain is the smallest Heyting algebra
-    that is not Boolean. *)
+    In classical set semantics the up-sets of [two_frame] are
+    [∅ ⊂ {w1} ⊂ {w0, w1}], a three-element chain [0 < ½ < 1]. With [$0]
+    at [½], [¬$0] is [0] and [$0 ∨ ¬$0] is [½ ≠ 1]. This three-element
+    chain is the smallest Heyting algebra that is not Boolean.
+
+    In Rocq the classification itself is not provable. An up-set is any
+    up-closed predicate, so the constant predicate [λ _, P] is an up-set
+    for every [P : Prop]. Placing it in the chain would decide [P]:
+    empty gives [¬P], and either nonempty up-set gives [P] at [w1]. The
+    three-element description holds for the _decidable_ up-sets. The
+    lemma below needs none of this: it only uses the up-set of [$0]. *)
 Lemma two_not_boolean : ¬ boolean (upset two_frame).
 Proof.
   intros Hbool. apply two_no_lem. apply forces_interp.
@@ -288,7 +299,13 @@ Qed.
     principles that hold on every _linear_ frame, such as Dummett's
     [(A ⟶ B) ∨ (B ⟶ A)] and the weak excluded middle [¬A ∨ ¬¬A].
     Adding Dummett's axiom to IPL gives _Gödel–Dummett logic_, which is
-    complete for linearly ordered frames. *)
+    complete for linearly ordered frames.
+
+    "Hold on every linear frame" is a statement of classical set
+    semantics. With arbitrary [Prop]-valued atoms it fails constructively
+    even on a one-world frame: with [$0 := P] and [$1 := ¬P], forcing
+    [($0 ⟶ $1) ∨ ($1 ⟶ $0)] implies [¬P ∨ ¬¬P]. The fork below uses
+    decidable atoms, so its countermodels need no such caveat. *)
 Inductive fork := root | l | r.
 
 #[export] Instance fork_le : SqSubsetEq fork := λ u v, u = root ∨ u = v.

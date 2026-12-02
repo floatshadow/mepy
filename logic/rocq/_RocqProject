@@ -2,6 +2,9 @@
 -Q theories/ModalLogic ModalLogic
 -Q theories/IntuitionisticPropositionalLogic IntuitionisticPropositionalLogic
 -Q theories/ClassicalPropositionalLogic ClassicalPropositionalLogic
+-Q theories/ClassicalFirstOrderLogic ClassicalFirstOrderLogic
+-Q theories/ModalMuCalculus ModalMuCalculus
+-Q theories/FixedPointLogic FixedPointLogic
 
 -arg -w
 -arg -notation-overridden
@@ -42,3 +45,19 @@ theories/ClassicalPropositionalLogic/Boolean.v
 theories/ClassicalPropositionalLogic/Semantics.v
 theories/ClassicalPropositionalLogic/TruthTables.v
 theories/ClassicalPropositionalLogic/Glivenko.v
+theories/ClassicalFirstOrderLogic/Syntax.v
+theories/ClassicalFirstOrderLogic/Entails.v
+theories/ClassicalFirstOrderLogic/Cylindric.v
+theories/ClassicalFirstOrderLogic/Lindenbaum.v
+theories/ClassicalFirstOrderLogic/Structures.v
+theories/ClassicalFirstOrderLogic/Completeness.v
+theories/ModalMuCalculus/FixedPoints.v
+theories/ModalMuCalculus/Syntax.v
+theories/ModalMuCalculus/Semantics.v
+theories/ModalMuCalculus/Kozen.v
+theories/ModalMuCalculus/Temporal.v
+theories/ModalMuCalculus/Bisimulation.v
+theories/FixedPointLogic/Syntax.v
+theories/FixedPointLogic/Semantics.v
+theories/FixedPointLogic/Examples.v
+theories/FixedPointLogic/MuTranslation.v

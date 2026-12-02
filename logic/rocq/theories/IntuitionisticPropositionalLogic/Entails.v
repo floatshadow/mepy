@@ -117,14 +117,14 @@ Inductive entails : form -> form -> Prop :=
 | impE C A B :
     C ⊢ A ⟶ B ->
     C ∧ A ⊢ B
-where "A ⊢ B" := (entails A B).
+where "A ⊢ B" := (entails A B) : ipl_scope.
 
 (** [A ⊬ B] says that [A ⊢ B] is not derivable. A _theorem_ is a formula
     that follows from [⊤], written [⊢ A]; [⊬ A] says that [A] is not a
     theorem. *)
-Notation "A ⊬ B" := (not (A ⊢ B)) (at level 92, no associativity).
-Notation "⊢ A" := (⊤ ⊢ A) (at level 92, no associativity).
-Notation "⊬ A" := (⊤ ⊬ A) (at level 92, no associativity).
+Notation "A ⊬ B" := (not (A ⊢ B)) (at level 92, no associativity) : ipl_scope.
+Notation "⊢ A" := (⊤ ⊢ A) (at level 92, no associativity) : ipl_scope.
+Notation "⊬ A" := (⊤ ⊬ A) (at level 92, no associativity) : ipl_scope.
 
 (** ** [⊢] is a preorder
 
@@ -138,9 +138,25 @@ Proof. split; [intros A; apply ax | intros A B C; apply cut]. Qed.
 
 (** ** The universal properties
 
-    Each connective is determined by an "if and only if". In one
-    direction it is the introduction or elimination rule. The other
-    direction follows by [cut] with the axioms. *)
+    Each connective is determined by an "if and only if". In categorical
+    terms, the entailment preorder is a _thin_ category [C]:
+    - its objects are the formulas;
+    - there is one arrow from [A] to [B] when [A ⊢ B], and none
+      otherwise. Identities are [ax] and composition is [cut].
+
+    The derivations themselves are not the arrows: only whether [A ⊢ B]
+    holds matters. In this category
+    - [⊤] is the terminal object;
+    - [⊥] is the initial object;
+    - [A ∧ B] is the product of [A] and [B];
+    - [A ∨ B] is the coproduct of [A] and [B];
+    - [A ⟶ B] is the exponential, with evaluation [(A ⟶ B) ∧ A ⊢ B].
+
+    So [C] is a bicartesian closed preorder. The lemmas below say exactly
+    when a product, coproduct or exponential admits an arrow; for
+    instance [C ∧ A ⊢ B] iff [C ⊢ A ⟶ B] ([imp_spec]). *)
+
+(** The universal properties of conjunction, product object *)
 Lemma and_spec C A B : C ⊢ A ∧ B ↔ (C ⊢ A) ∧ (C ⊢ B).
 Proof.
   split.
@@ -148,6 +164,7 @@ Proof.
   - intros [HA HB]. by apply andI.
 Qed.
 
+(** The universal properties of disjunction, co-product object *)
 Lemma or_spec A B C : A ∨ B ⊢ C ↔ (A ⊢ C) ∧ (B ⊢ C).
 Proof.
   split.
@@ -157,8 +174,7 @@ Qed.
 
 (** The law for implication is the logical form of _currying_: a proof
     of [B] from two hypotheses [C] and [A] is the same as a proof of
-    [A ⟶ B] from [C] alone. Here the two directions are just the two
-    rules. *)
+    [A ⟶ B] from [C] alone. *)
 Lemma imp_spec C A B : C ∧ A ⊢ B ↔ C ⊢ A ⟶ B.
 Proof. split; [apply impI | apply impE]. Qed.
 
@@ -284,7 +300,7 @@ Proof. apply case_under; [apply orI1 | apply orI2]. Qed.
     works with [⊣⊢] in any position. In the Lindenbaum algebra
     ([Lindenbaum.v]) [⊣⊢] plays the role of equality. *)
 Definition interderivable (A B : form) : Prop := (A ⊢ B) ∧ (B ⊢ A).
-Notation "A ⊣⊢ B" := (interderivable A B) (at level 92, no associativity).
+Notation "A ⊣⊢ B" := (interderivable A B) (at level 92, no associativity) : ipl_scope.
 
 #[export] Instance interderivable_equivalence : Equivalence interderivable.
 Proof.
@@ -403,10 +419,10 @@ Fixpoint big_and (Γ : list form) : form :=
   | A :: Γ => A ∧ big_and Γ
   end.
 
-Notation "⋀ Γ" := (big_and Γ) (at level 20, format "⋀ Γ").
+Notation "⋀ Γ" := (big_and Γ) (at level 20, format "⋀ Γ") : ipl_scope.
 
 Definition ctx_entails (Γ : list form) (A : form) : Prop := ⋀Γ ⊢ A.
-Notation "Γ ⊢* A" := (ctx_entails Γ A) (at level 92, no associativity).
+Notation "Γ ⊢* A" := (ctx_entails Γ A) (at level 92, no associativity) : ipl_scope.
 
 (** One hypothesis is the special case of a one-element list. *)
 Lemma ctx_single A B : [A] ⊢* B ↔ A ⊢ B.
